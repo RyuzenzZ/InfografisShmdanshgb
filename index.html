@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alur Lengkap Prosedur SHM/SHGB Perumahan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B35;
+  --navy2: #132244;
+  --gold: #C9962A;
+  --gold2: #E8B84B;
+  --gold-light: #FDF3DC;
+  --green: #1A6B44;
+  --green2: #228B55;
+  --green-light: #E8F5EE;
+  --brown: #7A3B1E;
+  --brown2: #A0522D;
+  --brown-light: #FDF0E8;
+  --blue: #1B4F8A;
+  --blue2: #2563B0;
+  --blue-light: #EBF2FB;
+  --red: #8B1A1A;
+  --red2: #B22222;
+  --red-light: #FBEAEA;
+  --teal: #0F5F5F;
+  --teal2: #197A7A;
+  --teal-light: #E6F4F4;
+  --slate: #1E293B;
+  --gray: #64748B;
+  --gray-light: #F1F5F9;
+  --white: #FFFFFF;
+  --border: #E2E8F0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #F8F6F1;
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+/* HERO HEADER */
+.hero {
+  background: var(--navy);
+  background-image: 
+    radial-gradient(ellipse at 20% 50%, rgba(201,150,42,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(26,107,68,0.12) 0%, transparent 50%);
+  padding: 48px 40px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: repeating-linear-gradient(
+    90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 60px
+  ), repeating-linear-gradient(
+    0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 60px
+  );
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(201,150,42,0.2);
+  border: 1px solid rgba(201,150,42,0.4);
+  color: var(--gold2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  position: relative;
+}
+.hero h1 span { color: var(--gold2); }
+.hero-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.hero-line {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  margin: 16px auto;
+  border-radius: 2px;
+}
+
+/* MAIN CONTAINER */
+.container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 48px; }
+
+/* SECTION HEADERS */
+.sec-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.sec-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px; flex-shrink: 0;
+}
+.sec-title { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
+.sec-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.7; }
+
+/* CARDS */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 24px;
+  height: 100%;
+}
+.card-sm { padding: 16px 20px; }
+
+/* PHASE BANNERS */
+.phase-banner {
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+/* GRID LAYOUTS */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* STEP ITEM */
+.step-item {
+  display: flex; gap: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  margin-bottom: 12px;
+}
+.step-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.step-body { flex: 1; }
+.step-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.step-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+/* RESULT BOX */
+.result-box {
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 10px;
+}
+
+/* CONNECTOR ARROW */
+.arrow-connector {
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px 0; font-size: 22px; color: var(--gold);
+}
+
+/* FLOW NUMBERING */
+.flow-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; flex-shrink: 0;
+}
+
+/* HIGHLIGHT BOX */
+.highlight {
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* TIP ITEM */
+.tip-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--green-light);
+  border-left: 3px solid var(--green2);
+  margin-bottom: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* BIAYA TABLE */
+.biaya-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 12px;
+}
+.biaya-row:last-child { border-bottom: none; }
+.biaya-name { color: var(--slate); font-weight: 500; }
+.biaya-val { color: var(--gray); font-size: 11px; text-align: right; flex-shrink: 0; margin-left: 12px; }
+
+/* DOC CARD */
+.doc-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--gray-light);
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+/* FLOW SHORTCUT */
+.flow-step {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 10px;
+}
+.flow-bubble {
+  display: flex; align-items: center; gap: 8px;
+  flex: 1;
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+.flow-arrow { color: var(--gold); font-size: 14px; margin: 0 4px; }
+
+/* FOOTER */
+.footer {
+  background: var(--navy);
+  text-align: center;
+  padding: 20px;
+  color: rgba(255,255,255,0.5);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.footer span { color: var(--gold2); }
+
+/* SECTION SPACING */
+.section { margin-bottom: 32px; }
+
+/* WARN BOX */
+.warn-box {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #92400E;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+/* COMPARE TABLE */
+.compare-header {
+  border-radius: 10px 10px 0 0;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.compare-body {
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  overflow: hidden;
+}
+.compare-row {
+  display: grid; grid-template-columns: 110px 1fr;
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+}
+.compare-row:last-child { border-bottom: none; }
+.compare-label-cell {
+  padding: 10px 12px;
+  background: var(--gray-light);
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex; align-items: center;
+}
+.compare-val-cell {
+  padding: 10px 14px;
+  color: var(--slate);
+  line-height: 1.5;
+  display: flex; align-items: center;
+}
+
+@media (max-width: 768px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 26px; }
+  .container { padding: 20px 16px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Panduan Properti Syariah · Marketing Edition</div>
+  <h1>Alur Lengkap Prosedur<br><span>SHM / SHGB</span> Perumahan</h1>
+  <div class="hero-line"></div>
+  <div class="hero-sub">Dari Tanah Mentah Sampai Sertifikat di Tangan User</div>
+</div>
+
+<div class="container">
+
+<!-- ===== TAHAP A: DEVELOPER ===== -->
+<div class="section">
+  <div class="phase-banner" style="background:var(--navy); color:#fff;">
+    <span style="background:var(--gold);color:var(--navy);padding:3px 10px;border-radius:6px;font-size:12px;">TAHAP A</span>
+    TAHAP AWAL DEVELOPER MENYIAPKAN PROYEK
+  </div>
+
+  <div class="grid-3">
+    <!-- Step 1 -->
+    <div class="card">
+      <div class="sec-header">
+        <div class="sec-num" style="background:var(--blue-light);color:var(--blue);">1</div>
+        <div>
+          <div class="sec-title" style="color:var(--blue);">Akuisisi / Pembelian Lahan</div>
+          <div class="sec-label" style="color:var(--blue);">Developer Action</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--gray);line-height:1.7;margin-bottom:14px;">
+        Developer membeli lahan dari pemilik awal. Proses due diligence: cek fisik lahan, cek sertifikat, riwayat kepemilikan, status BPHTB, potensi sengketa, dan RTRW.
+      </div>
+      <div style="font-size:11.5px;font-weight:600;color:var(--slate);margin-bottom:8px;">📋 Dokumen yang terlibat:</div>
+      <div class="doc-item">📜 Sertifikat tanah awal (SHM/SHGB)</div>
+      <div class="doc-item">🤝 AJB developer dengan pemilik lama</div>
+      <div class="doc-item">🔄 Balik nama ke atas nama developer</div>
+      <div class="result-box" style="background:var(--blue-light);color:var(--blue);">
+        ✅ <span><strong>Hasil Akhir:</strong> Tanah resmi atas nama developer/perusahaan.</span>
+      </div>
+      <div class="highlight" style="background:#FEF9E7;color:#7D6608;margin-top:10px;">
+        💡 Cek RTRW & zona peruntukan sebelum beli — pastikan boleh untuk perumahan.
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card">
+      <div class="sec-header">
+        <div class="sec-num" style="background:var(--teal-light);color:var(--teal);">2</div>
+        <div>
+          <div class="sec-title" style="color:var(--teal);">Pengurusan Legalitas & Perizinan</div>
+          <div class="sec-label" style="color:var(--teal);">Izin Proyek</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--gray);line-height:1.7;margin-bottom:14px;">
+        Semua perizinan proyek harus clear sebelum pembangunan dimulai dan sertifikat dipecah.
+      </div>
+      <div style="font-size:11.5px;font-weight:600;color:var(--slate);margin-bottom:10px;">✅ Developer mengurus:</div>
+      <div class="doc-item">📋 NIB (Nomor Induk Berusaha)</div>
+      <div class="doc-item">🗺️ KKPR (Kesesuaian Kegiatan Pemanfaatan Ruang)</div>
+      <div class="doc-item">🏗️ PBG / Persetujuan Bangunan Gedung</div>
+      <div class="doc-item">🌿 Persetujuan Lingkungan (AMDAL/UKL-UPL)</div>
+      <div class="doc-item">📐 Site Plan Perumahan (disahkan Dinas Tata Ruang)</div>
+      <div class="doc-item">🛣️ Izin Utilitas Jalan / Drainase</div>
+      <div class="result-box" style="background:var(--teal-light);color:var(--teal);">
+        ✅ Site Plan disahkan = dasar pemecahan sertifikat induk
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card">
+      <div class="sec-header">
+        <div class="sec-num" style="background:var(--brown-light);color:var(--brown);">3</div>
+        <div>
+          <div class="sec-title" style="color:var(--brown);">Pemecahan Sertifikat Induk</div>
+          <div class="sec-label" style="color:var(--brown);">BPN Process</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--gray);line-height:1.7;margin-bottom:14px;">
+        Jika tanah awal masih 1 hamparan besar, Developer ajukan ke BPN untuk pecah sertifikat induk menjadi kavling/unit per rumah sesuai siteplan yang disahkan.
+      </div>
+      <div style="background:var(--navy);border-radius:10px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;color:var(--gold2);margin-bottom:8px;">PROSES PEMECAHAN:</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,0.85);line-height:1.8;">
+          1. Pengukuran ulang per kavling oleh BPN<br>
+          2. Pembuatan peta bidang tanah per unit<br>
+          3. Penerbitan sertifikat pecah per kavling<br>
+          4. Nomor sertifikat pecah sesuai nomor kavling di Site Plan
+        </div>
+      </div>
+      <div class="result-box" style="background:var(--brown-light);color:var(--brown);">
+        ✅ <span><strong>Hasil:</strong> Masing-masing unit punya sertifikat pecahan sendiri (belum atas nama pembeli)</span>
+      </div>
+      <div class="highlight" style="background:#FEF9E7;color:#7D6608;margin-top:10px;">
+        💡 Pastikan nomor kavling di sertifikat cocok dengan nomor di Site Plan & PPJB konsumen.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAHAP B: PENJUALAN ===== -->
+<div class="section">
+  <div class="phase-banner" style="background:#1A6B44; color:#fff;">
+    <span style="background:#E8B84B;color:#1A3A1A;padding:3px 10px;border-radius:6px;font-size:12px;">TAHAP B</span>
+    TAHAP PENJUALAN KE KONSUMEN
+  </div>
+
+  <div class="grid-2">
+    <!-- Booking -->
+    <div class="card">
+      <div class="sec-header">
+        <div class="sec-num" style="background:var(--green-light);color:var(--green);">4</div>
+        <div>
+          <div class="sec-title" style="color:var(--green);">Booking / Pemesanan Unit</div>
+          <div class="sec-label" style="color:var(--green);">Konsumen + Developer</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--gray);line-height:1.7;margin-bottom:14px;">
+        Konsumen membayar Uang Tanda Jadi (UTJ) / Booking Fee untuk memesan unit tertentu. UTJ bukan cicilan — hanya pengunci unit.
+      </div>
+      <div style="font-size:11.5px;font-weight:600;color:var(--slate);margin-bottom:10px;">📝 Biasanya tanda tangan:</div>
+      <div class="doc-item">📋 Form booking / reservasi</div>
+      <div class="doc-item">💰 Membayar booking fee (Rp 1–10 juta)</div>
+      <div class="doc-item">🔒 Status unit: "BOOKED" — tidak bisa dijual ke orang lain</div>
+      <div class="highlight" style="background:var(--green-light);color:var(--green);margin-top:12px;">
+        💡 <strong>Tips Marketing:</strong> Minta tertulis apakah UTJ refundable jika KPR ditolak. Ini sering jadi keberatan konsumen — antisipasi di awal.
+      </div>
+    </div>
+
+    <!-- PPJB -->
+    <div class="card">
+      <div class="sec-header">
+        <div class="sec-num" style="background:#EEF2FF;color:#4338CA;">5</div>
+        <div>
+          <div class="sec-title" style="color:#4338CA;">PPJB (Perjanjian Pengikatan Jual Beli)</div>
+          <div class="sec-label" style="color:#4338CA;">Jika Belum Ready / Sertifikat Belum Pecah</div>
+        </div>
+      </div>
+      <div style="background:#4338CA;border-radius:12px;padding:14px;margin-bottom:14px;color:#fff;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">PPJB = PERJANJIAN PENGIKATAN JUAL BELI</div>
+        <div style="font-size:11.5px;opacity:0.85;line-height:1.7;">
+          ▸ Mengikat janji jual beli sementara<br>
+          ▸ Bukan bukti kepemilikan final<br>
+          ▸ Dibuat di hadapan Notaris/PPAT
+        </div>
+      </div>
+      <div style="font-size:11.5px;font-weight:600;color:var(--slate);margin-bottom:8px;">📌 PPJB umum dipakai bila:</div>
+      <div class="doc-item" style="background:#EEF2FF;">🏗️ Rumah masih dalam proses pembangunan</div>
+      <div class="doc-item" style="background:#EEF2FF;">📜 Sertifikat pecahan belum terbit</div>
+      <div class="doc-item" style="background:#EEF2FF;">🏦 KPR belum diakad</div>
+      <div class="highlight" style="background:#FEF9E7;color:#7D6608;margin-top:12px;">
+        💡 PPJB Notariil lebih kuat dari PPJB di bawah tangan. Selalu minta PPJB di hadapan Notaris.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAHAP C: AKAD/AJB ===== -->
+<div class="section">
+  <div class="phase-banner" style="background:#B45309; color:#fff;">
+    <span style="background:#FDE68A;color:#78350F;padding:3px 10px;border-radius:6px;font-size:12px;">TAHAP C</span>
+    TAHAP AKAD / AJB
+  </div>
+
+  <div class="grid-2">
+    <!-- Pelunasan -->
+    <div class="card">
+      <div class="sec-header">
+        <div class="sec-num" style="background:#FEF3C7;color:#D97706;">6</div>
+        <div>
+          <div class="sec-title" style="color:#D97706;">Pelunasan / Akad KPR</div>
+          <div class="sec-label" style="color:#D97706;">Pembayaran Final</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div style="background:var(--green-light);border-radius:10px;padding:14px;border:1px solid #A7F3D0;">
+          <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px;">💵 JIKA CASH</div>
+          <div style="font-size:11.5px;color:var(--gray);line-height:1.6;">Konsumen melunasi sisa harga ke developer (total - UTJ - DP). Langsung lanjut ke AJB.</div>
+        </div>
+        <div style="background:var(--blue-light);border-radius:10px;padding:14px;border:1px solid #BAD7F8;">
+          <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:6px;">🏦 JIKA KPR</div>
+          <div style="font-size:11.5px;color:var(--gray);line-height:1.6;">Akad kredit dengan Bank. Bank cairkan dana ke developer. Ada appraisal properti terlebih dahulu.</div>
+        </div>
+      </div>
+      <div class="highlight" style="background:#ECFDF5;color:#065F46;">
+        💡 <strong>KPR Syariah (Murabahah):</strong> Harga fixed dari awal, tidak ada bunga berbunga. Jadikan keunggulan jual untuk konsumen yang sensitif riba.
+      </div>
+    </div>
+
+    <!-- AJB -->
+    <div class="card">
+      <div class="sec-header">
+        <div class="sec-num" style="background:#FEF3C7;color:#D97706;">7</div>
+        <div>
+          <div class="sec-title" style="color:#D97706;">Pembuatan AJB di PPAT / Notaris</div>
+          <div class="sec-label" style="color:#D97706;">Akta Jual Beli Resmi</div>
+        </div>
+      </div>
+      <div style="background:var(--navy);border-radius:12px;padding:14px;margin-bottom:14px;color:#fff;">
+        <div style="font-size:12px;font-weight:700;color:var(--gold2);margin-bottom:8px;">AJB = AKTA JUAL BELI</div>
+        <div style="font-size:11.5px;opacity:0.85;line-height:1.7;">
+          Akta resmi pengalihan hak dari developer ke pembeli. Dibuat & ditandatangani di hadapan PPAT.
+        </div>
+      </div>
+      <div style="font-size:11.5px;font-weight:600;color:var(--slate);margin-bottom:8px;">✅ Syarat umum AJB:</div>
+      <div class="doc-item">📜 Sertifikat pecahan sudah ada</div>
+      <div class="doc-item">💰 BPHTB pembeli & PPh penjual sudah lunas</div>
+      <div class="doc-item">📋 Dokumen lengkap (KTP, KK, NPWP, dll)</div>
+      <div class="doc-item">✅ Pembayaran lunas / akad KPR selesai</div>
+      <div class="result-box" style="background:#FEF3C7;color:#78350F;margin-top:10px;">
+        ⚠️ AJB <strong>wajib</strong> dibuat di hadapan PPAT. Dalam 7 hari kerja, PPAT mendaftarkan ke BPN.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAHAP D: BALIK NAMA ===== -->
+<div class="section">
+  <div class="phase-banner" style="background:var(--blue); color:#fff;">
+    <span style="background:#BAD7F8;color:var(--blue);padding:3px 10px;border-radius:6px;font-size:12px;">TAHAP D</span>
+    TAHAP BALIK NAMA SERTIFIKAT
+  </div>
+
+  <div class="card">
+    <div class="sec-header">
+      <div class="sec-num" style="background:var(--blue-light);color:var(--blue);">8</div>
+      <div>
+        <div class="sec-title" style="color:var(--blue);">Proses Balik Nama di BPN</div>
+        <div class="sec-label" style="color:var(--blue);">Kantor Pertanahan Setempat</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div style="font-size:12px;color:var(--gray);line-height:1.7;margin-bottom:14px;">
+          PPAT mendaftarkan permohonan balik nama ke BPN setempat. BPN memproses perubahan nama di buku tanah dan menerbitkan sertifikat baru atas nama pembeli.
+        </div>
+        <div style="font-size:11.5px;font-weight:600;color:var(--slate);margin-bottom:10px;">📎 Dokumen diserahkan ke BPN:</div>
+        <div class="doc-item">📄 AJB asli + sertifikat asli</div>
+        <div class="doc-item">🪪 KTP pembeli & penjual</div>
+        <div class="doc-item">💰 Bukti lunas BPHTB & PPh</div>
+        <div class="doc-item">📋 SKPT (Surat Keterangan Pendaftaran Tanah)</div>
+      </div>
+      <div>
+        <div style="background:var(--navy);border-radius:12px;padding:16px;margin-bottom:12px;">
+          <div style="font-size:11px;font-weight:700;color:var(--gold2);margin-bottom:10px;">PROSES DI BPN:</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.85);line-height:2;">
+            1️⃣ AJB didaftarkan ke BPN<br>
+            2️⃣ Sertifikat lama ditarik<br>
+            3️⃣ Nama developer dicoret<br>
+            4️⃣ Nama pembeli dicantumkan
+          </div>
+        </div>
+        <div class="result-box" style="background:var(--blue-light);color:var(--blue);">
+          ✅ <strong>Hasil:</strong> Sertifikat resmi di tangan pembeli
+        </div>
+        <div class="highlight" style="background:#FEF9E7;color:#7D6608;margin-top:10px;">
+          ⏱️ Estimasi: <strong>14–30 hari kerja</strong><br>
+          📱 Pantau via aplikasi <strong>Sentuh Tanahku</strong> atau langsung ke loket BPN.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAHAP E: KPR ===== -->
+<div class="section">
+  <div class="phase-banner" style="background:var(--navy2); color:#fff;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;padding:3px 10px;border-radius:6px;font-size:12px;">TAHAP E</span>
+    KHUSUS JIKA KPR — SERTIFIKAT & BANK
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="sec-header">
+        <div class="sec-num" style="background:var(--red-light);color:var(--red);">9</div>
+        <div>
+          <div class="sec-title" style="color:var(--red);">Sertifikat Ditahan Bank</div>
+          <div class="sec-label" style="color:var(--red);">Selama KPR Aktif Berjalan</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--gray);line-height:1.7;margin-bottom:14px;">
+        Setelah balik nama atas nama pembeli, sertifikat langsung dijadikan agunan bank. PPAT membuat <strong>APHT (Akta Pembebanan Hak Tanggungan)</strong>, lalu didaftarkan ke BPN → terbit <strong>SHT (Sertifikat Hak Tanggungan)</strong>.
+      </div>
+      <div style="background:var(--red-light);border-radius:10px;padding:14px;border:1px solid #FCA5A5;margin-bottom:12px;">
+        <div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px;">🔒 Selama KPR berjalan, User pegang:</div>
+        <div class="doc-item" style="background:#fff;">📋 Salinan SHM/SHGB (fotokopi)</div>
+        <div class="doc-item" style="background:#fff;">📜 Perjanjian kredit / akad KPR</div>
+        <div class="doc-item" style="background:#fff;">🏠 BAST Serah Terima unit (kunci rumah)</div>
+      </div>
+      <div class="highlight" style="background:#FEF9E7;color:#7D6608;">
+        💡 Minta salinan SHT dari bank sebagai bukti hak tanggungan resmi tercatat.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-header">
+        <div class="sec-num" style="background:var(--green-light);color:var(--green);">10</div>
+        <div>
+          <div class="sec-title" style="color:var(--green);">Setelah KPR Lunas → Roya</div>
+          <div class="sec-label" style="color:var(--green);">Penghapusan Hak Tanggungan</div>
+        </div>
+      </div>
+      <div style="background:var(--green);border-radius:12px;padding:14px;margin-bottom:14px;color:#fff;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">ROYA = Penghapusan Hak Tanggungan di BPN</div>
+        <div style="font-size:11.5px;opacity:0.85;line-height:1.7;">
+          Bank mengajukan roya ke BPN → BPN mencoret catatan hak tanggungan pada buku tanah & sertifikat → Sertifikat bersih diserahkan ke debitur.
+        </div>
+      </div>
+      <div style="font-size:11.5px;font-weight:600;color:var(--slate);margin-bottom:8px;">📤 Bank mengeluarkan:</div>
+      <div class="doc-item">✅ Surat Roya / pelunasan KPR</div>
+      <div class="doc-item">📜 Sertifikat asli dikembalikan ke user</div>
+      <div class="doc-item">🧹 Sertifikat bersih tanpa beban HT</div>
+      <div class="highlight" style="background:#FEF9E7;color:#7D6608;margin-top:12px;">
+        ⏱️ Estimasi roya: <strong>7–14 hari kerja</strong><br>
+        💡 Bank kadang lambat — follow up aktif 1 bulan setelah pelunasan. Bisa ajukan <strong>roya mandiri</strong> ke BPN dengan surat lunas dari bank.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F: DOKUMEN DITERIMA USER ===== -->
+<div class="section">
+  <div class="phase-banner" style="background:var(--teal); color:#fff;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;padding:3px 10px;border-radius:6px;font-size:12px;">BAGIAN F</span>
+    DOKUMEN YANG AKHIRNYA DITERIMA USER
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="border-top:3px solid var(--green);">
+      <div style="background:var(--green);color:#fff;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:14px;">💵 JIKA CASH</div>
+      <div class="doc-item" style="background:var(--green-light);">📄 AJB asli / salinan legalisir</div>
+      <div class="doc-item" style="background:var(--green-light);">📜 SHM/SHGB atas nama user</div>
+      <div class="doc-item" style="background:var(--green-light);">🏠 BAST Serah Terima Rumah + kunci</div>
+      <div class="doc-item" style="background:var(--green-light);">💰 Bukti lunas BPHTB & PPh</div>
+      <div class="doc-item" style="background:var(--green-light);">📋 SPPT PBB atas nama user</div>
+      <div class="doc-item" style="background:var(--green-light);">🏗️ PBG / IMB (jika tersedia)</div>
+      <div class="result-box" style="background:var(--green-light);color:var(--green);margin-top:12px;">
+        ⏱️ Sertifikat diterima: <strong>±30–60 hari setelah AJB</strong>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:3px solid var(--blue);">
+      <div style="background:var(--blue);color:#fff;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:14px;">🏦 JIKA KPR</div>
+      <div style="font-size:11.5px;font-weight:600;color:var(--gray);margin-bottom:8px;">Saat akad KPR:</div>
+      <div class="doc-item" style="background:var(--blue-light);">📋 Fotokopi sertifikat + salinan AJB</div>
+      <div class="doc-item" style="background:var(--blue-light);">📑 Perjanjian kredit / akad KPR</div>
+      <div class="doc-item" style="background:var(--blue-light);">🏠 BAST kunci rumah</div>
+      <div style="font-size:11.5px;font-weight:600;color:var(--gray);margin-top:12px;margin-bottom:8px;">Setelah KPR Lunas:</div>
+      <div class="doc-item" style="background:var(--blue-light);">📜 Sertifikat asli (sudah diroya)</div>
+      <div class="doc-item" style="background:var(--blue-light);">✅ Surat lunas dari bank</div>
+      <div class="result-box" style="background:var(--blue-light);color:var(--blue);margin-top:12px;">
+        ⏱️ Sertifikat diterima: <strong>Setelah lunas + ±14 hari roya</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== G: SHM VS SHGB ===== -->
+<div class="section">
+  <div class="phase-banner" style="background:#5B21B6; color:#fff;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;padding:3px 10px;border-radius:6px;font-size:12px;">BAGIAN G</span>
+    PERBEDAAN ALUR SHM VS SHGB
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="compare-header" style="background:var(--navy);color:#fff;">🏆 JIKA STATUS SHM</div>
+      <div class="compare-body">
+        <div class="compare-row">
+          <div class="compare-label-cell">Definisi</div>
+          <div class="compare-val-cell">Hak Milik — hak paling kuat & penuh atas tanah</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label-cell">Batas Waktu</div>
+          <div class="compare-val-cell">Tidak ada (abadi — bisa diwariskan)</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label-cell">Siapa Boleh</div>
+          <div class="compare-val-cell">Hanya WNI (perorangan)</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label-cell">Agunan Bank</div>
+          <div class="compare-val-cell">Bisa diagunkan sepenuhnya</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label-cell">Alur</div>
+          <div class="compare-val-cell">Alur berhenti di balik nama → User langsung pegang SHM</div>
+        </div>
+      </div>
+      <div class="result-box" style="background:var(--navy);color:var(--gold2);margin-top:10px;">
+        ✅ Paling ideal untuk konsumen perorangan WNI
+      </div>
+    </div>
+
+    <div>
+      <div class="compare-header" style="background:var(--green);color:#fff;">📋 JIKA STATUS SHGB</div>
+      <div class="compare-body">
+        <div class="compare-row">
+          <div class="compare-label-cell">Definisi</div>
+          <div class="compare-val-cell">Hak Guna Bangunan — hak mendirikan bangunan di atas tanah</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label-cell">Batas Waktu</div>
+          <div class="compare-val-cell">30 tahun, dapat diperpanjang 20 tahun</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label-cell">Siapa Boleh</div>
+          <div class="compare-val-cell">WNI & Badan Hukum Indonesia (PT/CV)</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label-cell">Agunan Bank</div>
+          <div class="compare-val-cell">Bisa, tapi bank lebih prefer SHM</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-label-cell">Alur Upgrade</div>
+          <div class="compare-val-cell">Setelah balik nama → bisa ajukan peningkatan HGB → SHM di BPN</div>
+        </div>
+      </div>
+      <div class="warn-box">
+        ⚠️ <strong>Alur Upgrade SHGB → SHM:</strong> Setelah AJB & balik nama (SHGB atas nama user) → Ajukan peningkatan hak ke BPN → Terbit SHM baru. Estimasi: ±14–30 hari. Biaya: PNBP BPN + pajak selisih nilai (jika ada). <em>Tidak semua SHGB otomatis bisa jadi SHM — tergantung status tanah & ketentuan.</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== H: BIAYA ===== -->
+<div class="section">
+  <div class="phase-banner" style="background:var(--brown); color:#fff;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;padding:3px 10px;border-radius:6px;font-size:12px;">BAGIAN H</span>
+    BIAYA YANG UMUM MUNCUL DALAM PROSES
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="border-top:3px solid var(--brown2);">
+      <div style="font-size:13px;font-weight:700;color:var(--brown);margin-bottom:14px;">💼 DARI DEVELOPER / PENJUAL</div>
+      <div class="biaya-row">
+        <span class="biaya-name">PPh Penjual (saat AJB ke konsumen)</span>
+        <span class="biaya-val">2,5% × harga jual</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">BPHTB pembelian lahan awal</span>
+        <span class="biaya-val">5% × (harga − NJOPTKP)</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Biaya PPAT (AJB ke konsumen)</span>
+        <span class="biaya-val">Maks 1% harga jual</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Pengurusan perizinan (NIB, KKPR, PBG)</span>
+        <span class="biaya-val">Variatif, juta–puluhan juta</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Biaya pemecahan sertifikat di BPN</span>
+        <span class="biaya-val">PNBP BPN per kavling</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:3px solid var(--blue2);">
+      <div style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:14px;">🏠 DARI PEMBELI / KONSUMEN</div>
+      <div class="biaya-row">
+        <span class="biaya-name">BPHTB</span>
+        <span class="biaya-val">5% × (NPOP − NPOPTKP)</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Biaya AJB / Notaris PPAT</span>
+        <span class="biaya-val">Maks 1% harga (nego)</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Biaya Balik Nama di BPN</span>
+        <span class="biaya-val">PNBP sesuai NJOP</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Biaya Cek Sertifikat</span>
+        <span class="biaya-val">Rp 50–200 ribu</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">PPN (unit baru, harga &gt; Rp 2M)</span>
+        <span class="biaya-val">1% harga (DTP jika ada)</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Biaya APHT / HT (jika KPR)</span>
+        <span class="biaya-val">0,25–0,5% plafon KPR</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Provisi KPR</span>
+        <span class="biaya-val">0,5–1% pokok KPR</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Asuransi jiwa + kebakaran</span>
+        <span class="biaya-val">Premi tahunan / single</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Biaya Roya (setelah lunas KPR)</span>
+        <span class="biaya-val">PNBP BPN + biaya admin</span>
+      </div>
+      <div class="biaya-row">
+        <span class="biaya-name">Upgrade HGB → SHM (opsional)</span>
+        <span class="biaya-val">PNBP + ±1–3 juta</span>
+      </div>
+    </div>
+  </div>
+  <div class="warn-box" style="margin-top:14px;">
+    ⚠️ <strong>Catatan:</strong> NPOPTKP (Nilai Perolehan Objek Pajak Tidak Kena Pajak) berbeda tiap daerah — di Makassar cek Perda setempat. BPHTB = Bea Perolehan Hak atas Tanah dan Bangunan. PPN DTP = Ditanggung Pemerintah (program stimulus, cek masa berlakunya). Komponen pajak dan biaya dapat berubah sesuai ketentuan pemerintah yang berlaku.
+  </div>
+</div>
+
+<!-- ===== I: FLOW SINGKAT ===== -->
+<div class="section">
+  <div class="phase-banner" style="background:var(--navy); color:#fff;">
+    <span style="background:var(--gold);color:var(--navy);padding:3px 10px;border-radius:6px;font-size:12px;">BAGIAN I</span>
+    FLOW SINGKAT (MUDAH DIPAHAMI)
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:16px;">🗺️ Alur Lengkap dari Tanah Kosong → Sertifikat di Tangan:</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;">
+      <!-- Flow steps -->
+      <div style="background:var(--navy);border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">🌱</div>
+        <div style="font-size:11px;font-weight:700;color:var(--gold2);">①</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">Tanah Induk</div>
+      </div>
+      <div style="background:var(--navy2);border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">🤝</div>
+        <div style="font-size:11px;font-weight:700;color:var(--gold2);">②</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">Developer Beli & Balik Nama</div>
+      </div>
+      <div style="background:var(--navy2);border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">📋</div>
+        <div style="font-size:11px;font-weight:700;color:var(--gold2);">③</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">Izin Proyek + Siteplan + PBG</div>
+      </div>
+      <div style="background:var(--navy2);border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">✂️</div>
+        <div style="font-size:11px;font-weight:700;color:var(--gold2);">④</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">Pecah Sertifikat Per Kavling</div>
+      </div>
+      <div style="background:var(--green);border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">🔖</div>
+        <div style="font-size:11px;font-weight:700;color:#A7F3D0;">⑤</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">Booking Unit User</div>
+      </div>
+      <div style="background:var(--green);border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">📝</div>
+        <div style="font-size:11px;font-weight:700;color:#A7F3D0;">⑥</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">PPJB (jika belum ready AJB)</div>
+      </div>
+      <div style="background:#B45309;border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">💰</div>
+        <div style="font-size:11px;font-weight:700;color:#FDE68A;">⑦</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">Pelunasan / Akad KPR</div>
+      </div>
+      <div style="background:#B45309;border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">✍️</div>
+        <div style="font-size:11px;font-weight:700;color:#FDE68A;">⑧</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">AJB di PPAT</div>
+      </div>
+      <div style="background:var(--blue);border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">🏛️</div>
+        <div style="font-size:11px;font-weight:700;color:#BAD7F8;">⑨</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">Balik Nama Sertifikat di BPN</div>
+      </div>
+      <div style="background:var(--blue);border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">📜</div>
+        <div style="font-size:11px;font-weight:700;color:#BAD7F8;">⑩</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">SHM/SHGB Atas Nama User</div>
+      </div>
+      <div style="background:var(--red2);border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">🏦</div>
+        <div style="font-size:11px;font-weight:700;color:#FECACA;">⑪</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">(Jika KPR) Ditahan Bank</div>
+      </div>
+      <div style="background:var(--green2);border-radius:10px;padding:12px;color:#fff;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">🎉</div>
+        <div style="font-size:11px;font-weight:700;color:#A7F3D0;">⑫</div>
+        <div style="font-size:12px;font-weight:600;margin-top:4px;">Lunas KPR → Roya → Sertifikat Diserahkan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== J: TIPS PRAKTIS ===== -->
+<div class="section">
+  <div class="phase-banner" style="background:#065F46; color:#fff;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;padding:3px 10px;border-radius:6px;font-size:12px;">BAGIAN J</span>
+    TIPS PRAKTIS UNTUK MEMASTIKAN AMAN
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="tip-item">
+        <span style="font-size:16px;flex-shrink:0;">✅</span>
+        <div><strong>Status sertifikat induk jelas</strong> — pastikan tidak ada sengketa, sitaan, atau hak tanggungan pihak ketiga sebelum beli lahan/unit.</div>
+      </div>
+      <div class="tip-item">
+        <span style="font-size:16px;flex-shrink:0;">✅</span>
+        <div><strong>Siteplan sudah disahkan</strong> oleh Dinas Tata Ruang setempat — ini syarat utama pemecahan sertifikat.</div>
+      </div>
+      <div class="tip-item">
+        <span style="font-size:16px;flex-shrink:0;">✅</span>
+        <div><strong>PBG tersedia</strong> (pengganti IMB) — tanpa PBG, bangunan dianggap ilegal dan tidak bisa diproses AJB di beberapa daerah.</div>
+      </div>
+      <div class="tip-item">
+        <span style="font-size:16px;flex-shrink:0;">✅</span>
+        <div><strong>Ada timeline serah sertifikat tertulis di PPJB</strong> — jangan hanya janji lisan. Minta klausul denda jika developer telat.</div>
+      </div>
+    </div>
+    <div>
+      <div class="tip-item">
+        <span style="font-size:16px;flex-shrink:0;">✅</span>
+        <div><strong>Cek apakah sertifikat sudah pecah atau masih induk</strong> — jangan closing unit kalau sertifikat masih induk tanpa timeline pecah yang jelas.</div>
+      </div>
+      <div class="tip-item">
+        <span style="font-size:16px;flex-shrink:0;">✅</span>
+        <div><strong>Pastikan Notaris/PPAT resmi & terdaftar</strong> — cek di website INI (Ikatan Notaris Indonesia) atau IPPAT untuk memverifikasi.</div>
+      </div>
+      <div class="tip-item">
+        <span style="font-size:16px;flex-shrink:0;">✅</span>
+        <div><strong>Siapkan simulasi biaya total</strong> — presentasikan ke konsumen: harga unit + BPHTB + PPAT + provisi KPR + asuransi. No surprise = no cancel.</div>
+      </div>
+      <div class="tip-item">
+        <span style="font-size:16px;flex-shrink:0;">✅</span>
+        <div><strong>Aktif pantau proses balik nama</strong> — follow up PPAT & BPN secara berkala. Konsumen yang merasa dikawal = konsumen yang loyal & mau referral.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  Built with AURA by <span>@damarmahendra</span> Marketing Properti Syariah
+</div>
+
+</body>
+</html>
